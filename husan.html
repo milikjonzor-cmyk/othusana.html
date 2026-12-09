@@ -1,0 +1,676 @@
+html_code = """<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Чудес Узбекистана — Проектная работа от Хусана</title>
+    <style>
+        :root {
+            --samarkand-blue: #0d47a1;
+            --turquoise: #00838f;
+            --gold: #d4af37;
+            --sand: #fdf8ee;
+            --dark-text: #1e293b;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--sand);
+            color: var(--dark-text);
+            line-height: 1.65;
+        }
+
+        /* Шапка проекта */
+        header {
+            background: linear-gradient(135deg, var(--samarkand-blue), var(--turquoise));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 6px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .author-tag {
+            display: inline-block;
+            background: var(--gold);
+            color: #1e293b;
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto 25px;
+            opacity: 0.95;
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--gold);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            color: #fff8dc;
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Введение */
+        .intro-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border-left: 6px solid var(--turquoise);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .intro-box h2 {
+            color: var(--samarkand-blue);
+            margin-bottom: 12px;
+        }
+
+        /* Фильтры по городам */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--turquoise);
+            color: var(--turquoise);
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--turquoise);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 131, 143, 0.3);
+        }
+
+        /* Сетка 7 чудес */
+        .wonders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .wonder-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid var(--gold);
+        }
+
+        .wonder-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-banner {
+            height: 200px;
+            background: linear-gradient(45deg, #0d47a1, #00acc1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .wonder-card:hover .card-banner img {
+            transform: scale(1.06);
+        }
+
+        .wonder-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+            background: var(--gold);
+            color: #1e293b;
+            font-weight: bold;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .city-tag {
+            position: absolute;
+            bottom: 12px;
+            right: 15px;
+            z-index: 2;
+            background: rgba(0,0,0,0.68);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h3 {
+            color: var(--samarkand-blue);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .details-btn {
+            background: var(--samarkand-blue);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.25s;
+            width: 100%;
+        }
+
+        .details-btn:hover {
+            background: var(--turquoise);
+        }
+
+        /* Развёрнутый доклад */
+        .report-section {
+            background: var(--card-bg);
+            padding: 36px;
+            border-radius: 18px;
+            border-top: 6px solid var(--samarkand-blue);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            margin-bottom: 40px;
+        }
+
+        .report-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .report-header h2 {
+            color: var(--samarkand-blue);
+            font-size: 1.7rem;
+        }
+
+        .report-tag {
+            background: #e0f7fa;
+            color: var(--turquoise);
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .report-article p {
+            color: #334155;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        .report-article h3 {
+            color: var(--samarkand-blue);
+            font-size: 1.25rem;
+            margin: 24px 0 10px;
+            padding-left: 12px;
+            border-left: 4px solid var(--gold);
+        }
+
+        /* Заключение проекта */
+        .conclusion-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border-right: 6px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .conclusion-box h2 {
+            color: var(--samarkand-blue);
+            margin-bottom: 12px;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.65);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border-top: 8px solid var(--gold);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            animation: slideIn 0.25s ease;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .modal-desc p {
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-25px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 32px;
+            line-height: 1;
+            background: rgba(255,255,255,0.85);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #0f172a;
+        }
+
+        .modal-fact {
+            background: #fffbeb;
+            border-left: 4px solid var(--gold);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="author-tag">Проектная работа от Хусана</div>
+    <h1>7 Чудес Узбекистана</h1>
+    <p>Интерактивная исследовательская работа и развёрнутый доклад о величайших архитектурных, научных и культурных сокровищах Великого шёлкового пути</p>
+    <span class="project-badge">Учебный проект • История и Культура Узбекистана</span>
+</header>
+
+<div class="container">
+
+    <section class="intro-box">
+        <h2>Введение</h2>
+        <p>Узбекистан — сердце Центральной Азии, где на протяжении тысячелетий пересекались торговые караваны, науки и искусства. В 2016 году по итогам народного голосования был составлен официальный список <strong>«Семи чудес Узбекистана»</strong>, объединивший шедевры зодчества разных эпох — от древнего Хорезма до империи Амира Тимура и современного искусства.</p>
+    </section>
+
+    <!-- Кнопки фильтрации по городам -->
+    <div class="filters" id="filter-bar">
+        <button type="button" class="filter-btn active" data-city="all">Все 7 чудес</button>
+        <button type="button" class="filter-btn" data-city="Самарканд">Самарканд</button>
+        <button type="button" class="filter-btn" data-city="Бухара">Бухара</button>
+        <button type="button" class="filter-btn" data-city="Хива">Хива</button>
+        <button type="button" class="filter-btn" data-city="Нукус">Нукус</button>
+        <button type="button" class="filter-btn" data-city="Ташкент">Ташкент</button>
+        <button type="button" class="filter-btn" data-city="Шахрисабз">Шахрисабз</button>
+    </div>
+
+    <!-- Карточки 7 чудес -->
+    <div class="wonders-grid" id="wonders-container"></div>
+
+    <!-- Подробный доклад по всем 7 чудесам -->
+    <section class="report-section" id="full-report">
+        <div class="report-header">
+            <h2>Подробный доклад: «Семь чудес Узбекистана»</h2>
+            <span class="report-tag">Исследовательский текст для выступления</span>
+        </div>
+
+        <div class="report-article">
+            <p>Уважаемые слушатели! Земля Узбекистана на протяжении столетий оставалась перекрёстком цивилизаций, где архитектура, астрономия, ремёсла и изобразительное искусство достигали высочайшего уровня. Семь объектов, вошедших в официальный перечень чудес страны, раскрывают эту историю через конкретные памятники и судьбы их создателей.</p>
+
+            <h3>1. Самарканд — площадь Регистан</h3>
+            <p>Регистан в переводе с персидского означает «песчаное место» — именно так называлась центральная городская площадь, где в древности собирались горожане и оглашались царские указы. Свой монументальный облик площадь приобрела в XV–XVII веках благодаря трём медресе: медресе Улугбека (1417–1420), медресе Шердор (1619–1636) и медресе Тилля-Кари (1646–1660).</p>
+            <p>Каждое из этих зданий имеет собственный характер: медресе Улугбека воплощает строгую классическую гармонию эпохи Тимуридов, медресе Шердор поражает богатым декором с изображением львов или тигров и солнца над ними, а мечеть и медресе Тилля-Кари восхищают обильной позолотой купольного зала. В 2001 году ансамбль Регистан был включён в Список Всемирного наследия ЮНЕСКО.</p>
+
+            <h3>2. Нукус — Музей искусств имени И. В. Савицкого</h3>
+            <p>В столице Каракалпакстана, вдали от шумных мегаполисов, находится музей, который за рубежом часто называют «Лувром в пустыне». Его создатель — художник, реставратор и собиратель Игорь Витальевич Савицкий — в 1950–1960-е годы посвятил себя сохранению народного прикладного искусства каракалпаков, памятников древнего Хорезма и произведений художников-авангардистов 1920–1930-х годов.</p>
+            <p>В годы жёсткой идеологической цензуры многие работы мастеров авангарда не выставлялись и рисковали исчезнуть. Савицкий сумел собрать и сохранить в Нукусе десятки тысяч экспонатов, создав уникальное собрание, по значимости входящее в число крупнейших в мире коллекций такого рода.</p>
+
+            <h3>3. Ташкент — Ташкентский метрополитен</h3>
+            <p>Открытый в 1977 году Ташкентский метрополитен стал первым метро в Центральной Азии и одной из самых известных транспортных систем региона. Его особенность заключается в том, что каждая станция проектировалась по индивидуальному художественному замыслу с участием архитекторов и мастеров декоративно-прикладного искусства.</p>
+            <p>В отделке станций использовались уральский и газганский мрамор, гранит, традиционный резной ганч, керамика, чеканка и художественное стекло. Благодаря такому подходу ежедневная поездка в метро превращается в знакомство с современной монументальной культурой Ташкента.</p>
+
+            <h3>4. Шахрисабз — дворец Ак-Сарай</h3>
+            <p>Город Шахрисабз — родина великого полководца и государственного деятеля Амира Тимура. В 1380 году здесь началось возведение летней резиденции Ак-Сарай, что переводится как «Белый дворец». Строительство продолжалось более двадцати лет и требовало труда лучших мастеров империи.</p>
+            <p>Даже сегодня, несмотря на то что свод главного портала обрушился в древности, гигантские пилоны входной арки высотой около 38 метров производят сильное впечатление. Их украшает сложная мозаика и каллиграфия, подчёркивавшая величие государства Тимуридов.</p>
+
+            <h3>5. Обсерватория Мирзо Улугбека в Самарканде</h3>
+            <p>Внук Амира Тимура — Мирзо Улугбек — вошёл в историю не только как правитель, но и как выдающийся астроном и математик. В 1424–1428 годах на холме Кухак под Самаркандом была построена трёхэтажная обсерватория, оснащённая уникальным измерительным прибором — гигантским мраморным секстантом, дуга которого уходила под землю.</p>
+            <p>Учёные самаркандской научной школы провели многолетние наблюдения за небесными светилами и создали фундаментальный звёздный каталог «Зидж-и Гурагани». Точность расчётов продолжительности звёздного года, выполненная в XV веке без оптических телескопов, поражает современных исследователей.</p>
+
+            <h3>6. Хива — архитектурный комплекс Ичан-Кала</h3>
+            <p>Ичан-Кала — внутренний город-крепость Хивы, обнесённый протяжёнными глинобитными стенами с башнями и четырьмя воротами. На компактной территории сохранился целостный средневековый город с медресе, мечетями, минаретами, мавзолеями, караван-сараями и ханскими дворцами.</p>
+            <p>Среди самых запоминающихся памятников комплекса — незавершённый минарет Кальта-Минор с яркой глазурованной облицовкой, дворец Таш-Хаули с богатой резьбой по дереву и ганчу, а также мечеть Джума, потолок которой поддерживают более двухсот резных деревянных колонн. В 1990 году Ичан-Кала первой в Центральной Азии вошла в Список Всемирного наследия ЮНЕСКО.</p>
+
+            <h3>7. Бухара — архитектурный ансамбль Пои-Калян</h3>
+            <p>Бухара на протяжении веков была одним из главных центров науки, ремёсел и исламской архитектуры на Великом шёлковом пути. Ансамбль Пои-Калян («Подножие Великого») объединяет величественный минарет Калян XII века, просторную соборную мечеть Калян и действующее медресе Мир-и Араб XVI века.</p>
+            <p>Минарет Калян высотой около 46,5 метра выполнен из обожжённого кирпича с изящными декоративными поясами кладки. На протяжении многих веков он служил надёжным ориентиром для путников и караванов, приближавшихся к городу через пустыню.</p>
+        </div>
+    </section>
+
+    <section class="conclusion-box">
+        <h2>Заключение</h2>
+        <p>Изучение «Семи чудес Узбекистана» показывает уникальное культурное богатство нашей страны. От древних минаретов Бухары и Хивы до научной точности обсерватории Улугбека, авангардной живописи Нукуса и архитектуры Ташкентского метро — каждый из этих памятников является гордостью народа и бесценным вкладом в мировую цивилизацию.</p>
+    </section>
+
+</div>
+
+<!-- Модальное окно для подробностей -->
+<div class="modal" id="infoModal">
+    <div class="modal-content">
+        <button type="button" class="close-btn" id="closeModalBtn">&times;</button>
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <h2 id="modalTitle" style="color: var(--samarkand-blue); margin-bottom: 8px;"></h2>
+        <p id="modalCity" style="color: var(--turquoise); font-weight: bold; margin-bottom: 15px;"></p>
+        <div id="modalDesc" class="modal-desc"></div>
+        <div class="modal-fact">
+            <strong>Интересный факт:</strong>
+            <p id="modalFact" style="margin-top: 5px;"></p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Проектная работа от Хусана • Выполнено на HTML5, CSS3 и JavaScript • 2026</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // База данных 7 официальных чудес Узбекистана с расширенным докладом
+        const wonders = [
+            {
+                id: 1,
+                title: "Самарканд",
+                city: "Самарканд",
+                image: "https://tripplanet.ru/wp-content/uploads/asia/uzbekistan/samarqand/dostoprimechatelnosti-samarkanda.jpg",
+                shortDesc: "Главная площадь Самарканда (Регистан), окружённая тремя величественными медресе XV–XVII веков.",
+                fullDesc: [
+                    "Регистан («Песчаное место») — исторический и архитектурный центр Самарканда, где на протяжении веков кипела общественная и торговая жизнь. Ансамбль сформировался вокруг трёх величественных медресе: медресе Улугбека (1417–1420 гг.), медресе Шердор (1619–1636 гг.) и медресе Тилля-Кари (1646–1660 гг.).",
+                    "Медресе Улугбека стало одним из крупнейших центров точных наук своего времени, где преподавали известные математики и астрономы. Позже напротив него по приказу самаркандского правителя Ялангтуша Бахадура возвели медресе Шердор и медресе Тилля-Кари, завершив симметричную композицию площади.",
+                    "В 2001 году архитектурный ансамбль Регистан был включён в Список Всемирного наследия ЮНЕСКО как выдающийся образец градостроительства и монументального декора Центральной Азии."
+                ],
+                fact: "На портале медресе Шердор изображены тигры, несущие на спине солнце, что является редчайшим исключением в исламской архитектуре, где обычно избегают изображений живых существ."
+            },
+            {
+                id: 2,
+                title: "Нукус",
+                city: "Нукус",
+                image: "https://uzbekistan.travel/storage/app/media/fed/nukus/cropped-images/154694_original-0-0-0-0-1583730194.jpg",
+                shortDesc: "«Лувр в пустыне» (Музей искусств им. И.В. Савицкого) — одна из крупнейших в мире коллекций русского и туркестанского авангарда.",
+                fullDesc: [
+                    "Государственный музей искусств Республики Каракалпакстан имени И. В. Савицкого был основан в 1966 году благодаря подвижнической работе художника и реставратора Игоря Савицкого. Он начал собирать экспонаты во время археологических и этнографических экспедиций по каракалпакским аулам и городам региона.",
+                    "Фонды музея насчитывают более 90 000 экспонатов: от древних артефактов Хорезма и традиционных каракалпакских украшений и костюмов до живописи и графики мастеров русского и туркестанского авангарда 1920–1930-х годов.",
+                    "Многие картины, не вписывавшиеся в официальные художественные рамки своего времени, сохранились именно в Нукусе, благодаря чему музей получил мировую известность."
+                ],
+                fact: "Британская газета The Guardian назвала этот музей «одним из лучших музеев мира», так как Савицкий сумел спасти тысячи картин вдали от столичной цензуры."
+            },
+            {
+                id: 3,
+                title: "Ташкент",
+                city: "Ташкент",
+                image: "https://www.afisha.uz/uploads/media/2019/06/0289685_l.jpeg",
+                shortDesc: "Первый метрополитен в Центральной Азии, каждая станция которого — подземный дворец.",
+                fullDesc: [
+                    "Ташкентский метрополитен открылся в ноябре 1977 года и стал первым метрополитеном в Центральной Азии. При его строительстве учитывались сейсмические особенности региона, поэтому инженеры применили надёжные конструкции, рассчитанные на сильные подземные толчки.",
+                    "Особую ценность метро придаёт его художественное оформление: станции создавались как целостные архитектурные ансамбли с использованием мрамора, гранита, резного ганча, керамических панно, чеканки и оригинальных светильников.",
+                    "Станции «Космонавтов», «Алишера Навои», «Пахтакор» и «Мустакиллик майдони» отражают разные художественные образы и делают подземку важной частью культурного облика Ташкента."
+                ],
+                fact: "До 2018 года Ташкентское метро было стратегическим объектом, и фотосъёмка внутри была строго запрещена — сегодня оно открыто для туристов со всего мира."
+            },
+            {
+                id: 4,
+                title: "Шахрисабз",
+                city: "Шахрисабз",
+                image: "https://eurasia.travel/wp-content/uploads/2024/07/Shakhrisabz-1.jpg",
+                shortDesc: "Грандиозная летняя резиденция Амира Тимура (дворец Ак-Сарай), поражавшая современников своими масштабами.",
+                fullDesc: [
+                    "Дворец Ак-Сарай («Белый дворец») в Шахрисабзе задумывался Амиром Тимуром как грандиозная летняя резиденция, подчёркивающая мощь и масштаб его государства. Строительство началось в 1380 году и заняло около двадцати четырёх лет.",
+                    "По свидетельствам путешественников и историков XV века, дворец включал парадные дворы, жилые покои, приёмные залы и сады с фонтанами, а его стены и своды были украшены золотом, глазурью и тонкой мозаикой.",
+                    "До наших дней дошли массивные пилоны главного входного портала высотой около 38 метров, на которых сохранились фрагменты сложного геометрического и эпиграфического орнамента."
+                ],
+                fact: "На арке дворца была высечена знаменитая надпись: «Если ты сомневаешься в нашем могуществе — взгляни на наши постройки»."
+            },
+            {
+                id: 5,
+                title: "Обсерватория Мирзо Улугбека",
+                city: "Самарканд",
+                image: "https://www.kupibilet.ru/kland-storage/images/670x0/30x30/attractions/uz/samarkand/ulugh-beg-observatory/2a9d3470-de97-4aec-a688-4c99d632fb3d.webp",
+                shortDesc: "Одна из крупнейших астрономических обсерваторий средневековья, построенная в XV веке.",
+                fullDesc: [
+                    "Обсерватория была возведена в 1424–1428 годах на холме Кухак в окрестностях Самарканда по инициативе Мирзо Улугбека — внука Амира Тимура и выдающегося учёного-астронома. Вокруг неё сформировался целый научный центр, где работали Кази-заде ар-Руми, ал-Каши и Али Кушчи.",
+                    "Главным инструментом обсерватории служил гигантский мраморный квадрант-секстант радиусом около 40,2 метра, позволявший с высокой точностью измерять угловые высоты небесных светил при прохождении через меридиан.",
+                    "Итогом многолетних наблюдений стал звёздный каталог «Зидж-и Гурагани», включавший координаты более тысячи звёзд и точные астрономические таблицы, широко использовавшиеся учёными Востока и Европы."
+                ],
+                fact: "Без телескопа Улугбек и его учёные составили звёздный каталог «Зидж-и Гурагани» с координатами 1018 звёзд и вычислили длину звёздного года с ошибкой всего в 58 секунд!"
+            },
+            {
+                id: 6,
+                title: "Хива",
+                city: "Хива",
+                image: "https://b1.vpoxod.ru/ckeditor/dc/53/ff/353750.jpg",
+                shortDesc: "Уникальный город-музей под открытым небом (Ичан-Кала), окружённый мощной глиняной стеной.",
+                fullDesc: [
+                    "Ичан-Кала — внутренний город Хивы, который сохранил планировку и архитектурный облик средневекового центра Хорезма. Он окружён мощными крепостными стенами с башнями и четырьмя главными воротами, ориентированными по сторонам света.",
+                    "На площади менее одного квадратного километра сосредоточено более пятидесяти памятников архитектуры: медресе Мухаммад Амин-хана и Мухаммад Рахим-хана, дворец Таш-Хаули, минарет Ислам-Ходжи, мавзолей Пахлавана Махмуда и мечеть Джума.",
+                    "Особую известность мечети Джума придают 213 деревянных колонн, многие из которых украшены тонкой старинной резьбой и сохранились с X–XIX веков."
+                ],
+                fact: "Ичан-Кала стала первым памятником в Центральной Азии, который в 1990 году был включён в Список Всемирного наследия ЮНЕСКО."
+            },
+            {
+                id: 7,
+                title: "Бухара",
+                city: "Бухара",
+                image: "https://media.istockphoto.com/id/1184198979/photo/aerial-view-of-bukhara-historic-silk-road-uzbekistan.jpg?s=612x612&w=0&k=20&c=hWJkbDdUo7ddQQHXjJTa938xo6ZRgi5noYZpw95x2t0=",
+                shortDesc: "Архитектурное сердце священной Бухары (ансамбль Пои-Калян) с легендарным минаретом Калян.",
+                fullDesc: [
+                    "Ансамбль Пои-Калян («Подножие Великого») расположен в историческом центре Бухары и объединяет три значимых памятника: минарет Калян (1127 г.), соборную мечеть Калян (XV–XVI вв.) и медресе Мир-и Араб (XVI в.).",
+                    "Минарет Калян высотой около 46,5 метра построен из жжёного кирпича и украшен поясами рельефной кладки, создающими выразительную игру света и тени в течение дня.",
+                    "Вместе с просторным двором мечети и голубыми куполами медресе Мир-и Араб ансамбль образует цельное архитектурное пространство, отражающее строительное мастерство бухарских зодчих."
+                ],
+                fact: "Когда Чингисхан захватил Бухару в 1220 году, он настолько поразился красоте и высоте минарета Калян, что приказал не разрушать его, хотя весь остальной город был сожжён."
+            }
+        ];
+
+        const container = document.getElementById('wonders-container');
+        const modal = document.getElementById('infoModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function openModal(id) {
+            const wonder = wonders.find(w => w.id === Number(id));
+            if (!wonder) return;
+
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = wonder.image;
+            modalImg.alt = wonder.title;
+
+            document.getElementById('modalTitle').textContent = `${wonder.id}. ${wonder.title}`;
+            document.getElementById('modalCity').textContent = `Город: ${wonder.city}`;
+
+            const modalDesc = document.getElementById('modalDesc');
+            modalDesc.innerHTML = wonder.fullDesc.map(paragraph => `<p>${paragraph}</p>`).join('');
+
+            document.getElementById('modalFact').textContent = wonder.fact;
+            modal.classList.add('open');
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+        }
+
+        function renderCards(filterCity = 'all') {
+            container.innerHTML = '';
+
+            const filtered = filterCity === 'all' 
+                ? wonders 
+                : wonders.filter(w => w.city === filterCity);
+
+            filtered.forEach(wonder => {
+                const card = document.createElement('div');
+                card.className = 'wonder-card';
+                card.innerHTML = `
+                    <div class="card-banner">
+                        <span class="wonder-number">${wonder.id}</span>
+                        <img src="${wonder.image}" alt="${wonder.title}" loading="lazy">
+                        <span class="city-tag">📍 ${wonder.city}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>${wonder.title}</h3>
+                        <p>${wonder.shortDesc}</p>
+                        <button type="button" class="details-btn" data-id="${wonder.id}">Подробнее об объекте</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderCards(this.getAttribute('data-city'));
+            });
+        });
+
+        container.addEventListener('click', function(event) {
+            const btn = event.target.closest('.details-btn');
+            if (btn) {
+                openModal(btn.getAttribute('data-id'));
+            }
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+
+        renderCards('all');
+    });
+</script>
+
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Saved index.html successfully, length:", len(html_code))
